@@ -20,6 +20,16 @@ I built a small customer care agent on it for a fictitious store, Contoso Outdoo
 > Screenshots and UI labels are from late November 2026. This harness is new and the UI moves fast; where the UI and the documentation use different words, I say so.
 {: .prompt-info }
 
+Here's the whole thing in two and a half minutes, including a real voice call with the agent. The caller is a synthetic test voice; the agent's voice is what the harness produces.
+
+{%
+  include embed/video.html
+  src='/assets/posts/customer-conversation-harness/demo.mp4'
+  poster='/assets/posts/customer-conversation-harness/demo-poster.jpg'
+  title='Demo: the Contoso Outdoors agent in web chat and on a voice call'
+  autoplay=false
+%}
+
 ## When is this the right harness?
 
 Copilot Studio offers three harnesses, and the choice comes first because it decides what you can build and how it runs. If you missed the background, [New Harness, New Rules? CAT's Got You]({% post_url 2026-07-07-new-orchestrator-resources %}) is a good primer. Here's how the three compare for a customer-facing agent, taken from [Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview):
@@ -62,7 +72,7 @@ Here's what that looked like in the Preview tab's Web Chat:
 ![Web Chat preview where the agent writes the order number as 4-8-2-1-3, next to the Activity map](/assets/posts/customer-conversation-harness/preview-web-chat.png){: .shadow w="1440" h="900" }
 _In web chat, the agent wrote my order number as "4-8-2-1-3", the way you'd read it out on a call_
 
-Reading an order number digit by digit is exactly right on a phone call, where "forty-eight thousand two hundred thirteen" is how mistakes happen. In a chat window it looks odd. The agent is built for both channels, and without channel guidance it picked one style for both.
+Reading an order number digit by digit is exactly right on a phone call, where "forty-eight thousand two hundred thirteen" is how mistakes happen. In a chat window it looks odd. The reason was in the generated **General** tab: under a "Voice interaction guidelines" heading, it said "Spell back critical data (names, order numbers, confirmation codes) digit-by-digit." Good advice for the phone, but General applies to every channel, so chat followed it too. When you review a generated agent, read General with that question in mind: does this line belong to one channel only?
 
 The fix is three lines in the **Chat** tab:
 
@@ -104,7 +114,7 @@ Pick the method that matches where your people actually work:
 - **Email** sends the conversation details to one or more recipients.
 - **Customer Engagement** transfers the conversation, with its full history, to a live representative through your engagement hub.
 
-The agent I built didn't have a method set yet, so when I asked for a person it offered to connect me and stopped there. That's the right behavior for an unconfigured agent, and a good reminder to test the handoff path before anything else. Before you publish, also open **Review** on the **Deploy** page, which lists the issues the agent still has.
+The agent I built didn't have a method set yet. In web chat, when I asked for a person, it offered to connect me and stopped there. On the voice call in the video it was more direct: "I can't connect you to a human representative through my currently available capabilities." That's the right behavior for an unconfigured agent, and a good reminder to test the handoff path before anything else. Before you publish, also open **Review** on the **Deploy** page, which lists the issues the agent still has.
 
 ## Voice gets its own settings
 
