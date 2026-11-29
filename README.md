@@ -110,11 +110,12 @@ must set this field — the build fails otherwise** (enforced by
 `_plugins/validate-agent-edition.rb`). Set it in front matter:
 
 ```yaml
-agent_edition: standard   # one of: standard | github-copilot | both
+agent_edition: standard   # one of: standard | github-copilot | customer-conversation | both
 ```
 
 - `standard` — applies to Standard-harness agents (includes generative orchestration)
 - `github-copilot` — applies to Microsoft Copilot harness agents; renders a "Microsoft Copilot harness" pill
+- `customer-conversation` — applies to Customer Conversation harness agents (Customer Assist Agents); renders a "Customer Conversation harness" pill
 - `both` — applies to both; renders a neutral "Both harnesses" pill
 - `classic` / `modern` — **deprecated aliases** for `standard` / `github-copilot`, still
   accepted so older drafts don't break; prefer the canonical values
