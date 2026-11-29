@@ -20,7 +20,10 @@ I built a small customer care agent on it for a fictitious store, Contoso Outdoo
 > Screenshots and UI labels are from late November 2026. This harness is new and the UI moves fast; where the UI and the documentation use different words, I say so.
 {: .prompt-info }
 
-Here's the whole thing in two and a half minutes, including a real voice call with the agent. The caller is a synthetic test voice; the agent's voice is what the harness produces.
+Here's the whole thing in four minutes. A customer leaving on a camping trip on Friday checks an order in web chat, then calls the same agent. On the call, the agent verifies the caller's identity, explains that the stove is backordered, swaps it for one in stock, leaves a delivery note for a neighbor, and reads back the tracking number.
+
+> About the demo: the order is fictitious and lives in the agent's instructions, and a demo-only instruction lets the agent apply the stove swap and the delivery note itself. In a real deployment, those two changes would be tools connected to your order system. The caller is a synthetic test voice; the agent's voice is what the harness produces. The call is one continuous take, with long pauses shortened.
+{: .prompt-info }
 
 {%
   include embed/video.html
@@ -88,7 +91,10 @@ And the mirror image in the **Voice** tab, so the phone behavior stays deliberat
 Speak in short sentences, no more than two or three per turn.
 Read order numbers digit by digit and confirm them back before you act on them.
 Never read out lists, links or email addresses; summarize them instead.
+Spell out every number in words, never as digits: order and tracking numbers one digit at a time, like four eight two one three or C F seven seven three one two two zero eight; amounts, house numbers and dates as you would say them, like ten dollars, number twelve, or March fourteenth.
 ```
+
+That last line came from listening to the calls, not from reading the transcript. With digits in the text, the voice read "4-8-2-1-3" with the dashes out loud, and when I asked for digits separated by spaces instead, the agent spaced out amounts and house numbers too ("1 0 dollars", "number 1 2"). Spelling every number out in words fixed both.
 
 ![Instructions panel with the Chat tab selected and the three chat lines filled in](/assets/posts/customer-conversation-harness/chat-tab-filled.png){: .shadow w="720" h="170" }
 _The Chat tab, filled in and saved_
@@ -114,7 +120,7 @@ Pick the method that matches where your people actually work:
 - **Email** sends the conversation details to one or more recipients.
 - **Customer Engagement** transfers the conversation, with its full history, to a live representative through your engagement hub.
 
-The agent I built didn't have a method set yet. In web chat, when I asked for a person, it offered to connect me and stopped there. On the voice call in the video it was more direct: "I can't connect you to a human representative through my currently available capabilities." That's the right behavior for an unconfigured agent, and a good reminder to test the handoff path before anything else. Before you publish, also open **Review** on the **Deploy** page, which lists the issues the agent still has.
+The agent I built didn't have a method set yet. In web chat, when I asked for a person, it offered to connect me and stopped there. In an earlier voice test it was more direct: "I can't connect you to a human representative through my currently available capabilities." That's the right behavior for an unconfigured agent, and a good reminder to test the handoff path before anything else. Before you publish, also open **Review** on the **Deploy** page, which lists the issues the agent still has.
 
 ## Voice gets its own settings
 
@@ -126,7 +132,7 @@ _Voice capabilities: Biometric authentication and Voice settings (voice font, DT
 - **Biometric authentication** is a switch here, not a tool. It verifies a caller's identity before the agent continues with sensitive requests, and it [connects to the Microsoft Contact Center Intelligence portal](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-prebuilt-customer-conversation#biometric-authentication), where you configure it.
 - **Voice settings** covers the voice font, DTMF (keypad tones), sensitivity, silence and latency.
 
-One limit to design around: speech channels [don't support end-user sign-in](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation#key-concepts), so a knowledge source that needs the customer's own credentials only works in chat. If an answer depends on who the customer is, plan how the agent identifies callers, for example with biometric authentication or a lookup tool, rather than relying on sign-in.
+One limit to design around: speech channels [don't support end-user sign-in](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation#key-concepts), so a knowledge source that needs the customer's own credentials only works in chat. If an answer depends on who the customer is, plan how the agent identifies callers, for example with biometric authentication or a lookup tool, rather than relying on sign-in. The agent in the video uses the simplest version: before it shares anything, it asks for the caller's name, delivery address and date of birth, and only links the call to the order when all three match. That's a reasonable start for a demo; biometric authentication is the stronger check.
 
 ## Deploy starts with a demo website
 
@@ -142,6 +148,7 @@ As of this writing, **Web chat** and **Teams Phone** are available, while SMS, W
 - Pick the Customer Conversation harness when the agent talks to customers over chat or phone and a person must be able to take over.
 - Treat sub-agents like departments. Their descriptions are your routing rules, so make them specific and non-overlapping.
 - Fill in the **Voice** and **Chat** instruction tabs. Empty tabs let one channel's style leak into the other.
+- Listen to your voice tests, don't just read them. Have the voice spell numbers out in words.
 - Set up a **Handoff method** before you publish, then test the handoff first.
 - Plan caller identity for voice: there's no end-user sign-in on speech channels.
 
