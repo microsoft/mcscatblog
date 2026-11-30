@@ -15,7 +15,7 @@ Picture an HR agent that gets asked about the hotel limit for a business trip. T
 
 That extra work affects answer quality, context use, and latency. Depending on the agent design and licensing model, it can also affect consumption. This post follows the HR agent from problem to fix. It shows where the extra work comes from, which governance practices reduce it, and how to measure the effect with your own questions.
 
-![Flow diagram of one user question taking two paths. With focused, current, authoritative content, the agent searches knowledge, finds a match, and takes a direct answer path. With scattered or conflicting content, the agent searches knowledge, gets an ambiguous match, reformulates and searches again, which can mean more searches and more tokens.](/assets/posts/retrieval-economics/retrieval-paths.png){: w="700" h="401" }
+![Flow diagram of one user question taking two paths on an opaque white background. With focused, current, authoritative content, the agent searches knowledge, finds a match, and takes a direct answer path. With scattered or conflicting content, the agent searches knowledge, gets an ambiguous match, and reformulates and searches again. This path may require additional searches and tokens.](/assets/posts/retrieval-economics/retrieval-paths.png){: w="700" h="401" }
 _The same question can produce very different retrieval paths: focused, current content may support a direct answer, while scattered or conflicting content can require additional retrieval and reconciliation._
 
 The post uses two kinds of boundary. A **knowledge boundary** decides which sources stay available for the agent to search. A **document boundary** decides what information belongs together in one document. The first shapes how many sources compete for the same question. The second shapes how much relevant and unrelated content each file brings to an answer.
@@ -32,28 +32,28 @@ A grounded answer can require more than one retrieval operation. Five factors ma
 
 Retrieved evidence is one part of the model's context, alongside instructions, conversation history, and tool output. This post focuses on retrieved evidence, because that is the part knowledge governance can change.
 
-Better content doesn't change the price or behavior of a platform search operation. It changes how focused the first retrieval is, how much irrelevant evidence reaches the model, and how often the agent has to search, reason, or verify again.
+Better content doesn't change the price or behavior of a platform search operation. Better content can improve retrieval relevance and reduce irrelevant evidence passed to the model.
 
 > The consumption impact of better content depends on the specific platform, configuration, tools, models, and licensing model.
 {: .prompt-info }
 
 ## Where the extra work comes from
 
-A knowledge base adds avoidable work to those five factors in four ways. Two are about organization: which sources the agent can search, and how each document is shaped. Two are about content: whether the answer exists, and whether its source can be verified.
+A knowledge base adds avoidable work to those five factors in four ways. Two are about organization: which sources the agent can search, and how each document is organized. Two are about content: whether the answer exists, and whether its source can be verified.
 
 ### 1. Too many competing sources
 
-Five years of the travel policy, several near-identical FAQs, and next year's draft all match a question about hotel limits. The agent has to work out which version is in force before it answers. Each extra candidate adds reasoning and verification, and conflicting candidates can trigger another search.
+Five years of the travel policy, several near-identical FAQs, and next year's draft all match a question about hotel limits. The agent has to work out which version is in force before it answers. Competing candidates that reach the model may require additional comparison and verification. Conflicting candidates can trigger another search.
 
-The fix is a narrower knowledge boundary. Archive earlier years, merge the FAQs into one, and keep the draft out until it takes effect. You would then expect one current policy to retrieve, a more direct answer path, and no answers that quote rates before they apply. These are expected effects, not measured results, and the measurement section shows how to test them. Research on [entity-based chunk filtering](https://arxiv.org/abs/2604.24334) supports the approach. In its experiments, removing redundant content reduced index size while retrieval quality stayed near baseline. Practices 1 to 5 cover this fix.
+The fix is a narrower knowledge boundary. Archive earlier years, merge the FAQs into one, and keep the draft out until it takes effect. You would then expect one current policy to retrieve, a more direct answer path, and no answers that quote rates before they apply. These are expected effects, not measured results, and the measurement section shows how to test them. Research on [entity-based chunk filtering](https://arxiv.org/abs/2604.24334) supports removing redundant indexed content while preserving relevant information and retrieval quality. In its experiments, removing redundant content reduced index size while retrieval quality stayed near baseline. Practices 1 to 5 cover this fix.
 
-### 2. Documents shaped the wrong way
+### 2. Poorly organized documents
 
-The right sources can still be badly shaped. A large, mixed-topic document places unrelated material next to the evidence, which adds context and reasoning. Over-fragmented content splits one answer across several files, which adds retries as the agent retrieves and combines them.
+The right sources can still be poorly organized. A large, mixed-topic document places unrelated material next to the evidence, which adds context and reasoning. Over-fragmented content splits one answer across several files, which can require additional retrieval and synthesis.
 
-Shape matters more on the [GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview), where the agent can open a full knowledge file in its [sandbox]({% post_url 2026-07-20-copilot-studio-agent-sandbox %}) instead of working only from search snippets. The shape of that file decides how much unrelated content the agent examines. Having the file available is not the same as sending its whole content in every model call, and it doesn't guarantee that a follow-up question avoids another search, so measure this for your workload. [Lost in the Middle](https://arxiv.org/abs/2307.03172) gives a second reason to keep documents focused. The evaluated models used relevant information less reliably when it appeared in the middle of long context.
+Document organization also matters on the [GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview), where the agent can open a full knowledge file in its [sandbox]({% post_url 2026-07-20-copilot-studio-agent-sandbox %}) instead of working only from search snippets. The organization of that file influences how much unrelated content the agent examines. Having the file available is not the same as sending its whole content in every model call, and it doesn't guarantee that a follow-up question avoids another search, so measure this for your workload. [Lost in the Middle](https://arxiv.org/abs/2307.03172) gives a second reason to keep documents focused. The evaluated models used relevant information less reliably when it appeared in the middle of long context.
 
-The fix is to shape each document around the questions users ask. Practices 6 and 7 cover this fix.
+The fix is to organize each document around the questions users ask. Practices 6 and 7 cover this fix.
 
 ![Three-row diagram. The target row shows a focused source with policy, scope, and relevant exceptions together, leading to relevant content for grounding and reasoning, and then to relevant context with minimal competing information. Pattern 1, a mixed-topic source, introduces unrelated material alongside relevant evidence and distracts from it. Pattern 2, over-fragmented content, means several isolated fragments must be combined, so more retrieval and synthesis is required.](/assets/posts/retrieval-economics/knowledge-boundaries.png){: w="700" h="470" }
 _A focused source keeps policy, scope, and exceptions together. Mixed-topic and fragmented sources each add work in a different way._
@@ -62,7 +62,7 @@ _A focused source keeps policy, scope, and exceptions together. Mixed-topic and 
 
 Sometimes no source holds the answer, or retrieval doesn't surface it. A broad question across many department reports may miss one department's figure. This adds retries. The agent should report the gap or escalate rather than guess.
 
-The fix may be better source coverage, better metadata, a different retrieval approach, or a human process. Adding more content alone rarely closes the gap.
+The fix may be better source coverage, better metadata, a different retrieval approach, or a human process. If authoritative information is missing, add or connect it. If it exists but isn't retrieved, investigate access, indexing, metadata, or the retrieval approach.
 
 ### 4. Hard-to-verify answers
 
@@ -75,9 +75,9 @@ The fix is clear titles and identifiers, source metadata, and citation design. H
 
 ## Seven governance practices that reduce the extra work
 
-These practices mainly address the first two problems. Practices 1 to 5 narrow the knowledge boundary, so fewer sources compete for the same question. Practices 6 and 7 shape the document boundary, so each source holds the content its questions need.
+These practices mainly address the first two problems. Practices 1 to 5 narrow the knowledge boundary, so fewer sources compete for the same question. Practices 6 and 7 guide document organization, so each source holds the content its questions need.
 
-![Flow diagram titled From a noisy corpus to a selective boundary. Published documents that are current, outdated, duplicated, or draft pass through two gates, deprecate and deduplicate. Content caught by the gates moves to an archive held for historical access, audit, or legal need. What remains enters the active knowledge boundary, where documents have owners and metadata filters, are grouped by the questions they answer, and sit in either a structured table for entity lookups or organized prose for policy and procedure. Seven numbered markers match the practices listed below.](/assets/posts/retrieval-economics/designing_for_selectivity_graphic.png){: w="700" h="400" }
+![Flow diagram titled From a noisy corpus to a selective boundary. Published documents that are current, outdated, duplicated, or draft pass through two gates, deprecate and deduplicate. Content caught by the gates is archived or restricted and retained for historical access, audit, or legal requirements. What remains enters the active knowledge boundary, where documents have owners and metadata filters, are grouped by the questions they answer, and sit in either a structured table for entity lookups or organized prose for policy and procedure. Seven numbered markers match the practices listed below.](/assets/posts/retrieval-economics/designing_for_selectivity_graphic.png){: w="700" h="400" }
 _The seven practices act on content as it moves from everything published to the active knowledge boundary._
 
 1. **Maintain active knowledge boundaries.** Archive, restrict, or exclude obsolete content from active retrieval. Keep current policies separate from historical references and working drafts.
