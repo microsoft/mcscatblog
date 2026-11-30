@@ -112,13 +112,13 @@ Record these five measures for both versions:
 - **Grounding.** Whether citations point to the intended authoritative source. Check the citations in the agent's responses.
 - **Retrieval work.** Search calls and files examined. Use the activity map or conversation transcript where available.
 - **Latency.** Time to the completed answer, with the median and range across repeated runs.
-- **Usage.** Copilot Credit consumption for equivalent workloads, with the aggregation level and reporting window. Use tenant reporting through the Power Platform API, described below.
+- **Usage.** Copilot Credit consumption for equivalent workloads, with the aggregation level and reporting window. Use the available tenant consumption reporting, described below.
 
 Don't treat the number of citations as a count of retrieval calls, or infer token usage from document size. If a metric isn't exposed, mark it as unavailable. Collect user satisfaction separately through a pilot with the same questions.
 
 Interpret billing for the harness you test. [Billing rates and management](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management) describes the Standard harness, and [Overview of usage-based billing](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview) describes GitHub Copilot harness consumption, including model tokens, tools, and the harness itself. Less retrieval work does not necessarily produce an equivalent reduction in billed usage.
 
-For tenant-wide reporting, [Where Are Your Copilot Credits Going?]({% post_url 2026-08-25-copilot-credit-consumption-api %}) shows how to retrieve consumption through the Power Platform API. Aggregate reporting supports workload comparisons, but don't present it as per-question attribution. Knowledge governance also complements the controls in [Manage costs for agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/power-platform/admin/manage-usage-github-copilot-harness).
+For tenant-wide reporting, [Manage Copilot Credits and capacity for Copilot Studio](https://learn.microsoft.com/en-us/power-platform/admin/manage-copilot-studio-copilot-credits-capacity) describes the consumption views and downloadable reports in the Power Platform admin center. Aggregate reporting supports workload comparisons, but don't present it as per-question attribution. Knowledge governance also complements the controls in [Manage costs for agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/power-platform/admin/manage-usage-github-copilot-harness).
 
 The objective is not to prove that every cleanup produces a fixed reduction in consumption. It is to identify which governance changes reduce avoidable retrieval work while preserving or improving answer quality.
 
