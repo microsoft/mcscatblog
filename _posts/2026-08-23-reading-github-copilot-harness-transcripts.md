@@ -21,7 +21,7 @@ Agents powered by the [Microsoft Copilot harness](https://learn.microsoft.com/mi
 
 ## Start with the tools, not the JSON
 
-For a conversation available in **Preview**, start with [**Preview > History**](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-history). Select the conversation, or use **Find by ID**, and turn **End user preview** off to see the activity trace for each message. You can review past interactions there; the trace isn't limited to the conversation currently running.
+For a conversation available in **Preview**, start with [**Preview > History**](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-history). Select the conversation, or use **Find by ID**, to review its messages and activity traces, which are visible by default. You can review past interactions there; the trace isn't limited to the conversation currently running.
 
 The [Copilot Agent Kit overview]({{ site.url }}{% post_url 2026-03-06-copilot-studio-kit %}) introduces another useful starting point. Two tools are worth distinguishing:
 
