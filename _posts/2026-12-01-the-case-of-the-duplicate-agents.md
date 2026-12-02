@@ -13,6 +13,35 @@ image:
 mermaid: true
 ---
 
+<style>
+article > header .preview-img {
+  aspect-ratio: auto;
+  height: auto;
+}
+article > header .preview-img img {
+  height: auto;
+}
+.content > p.text-center {
+  margin-inline: auto;
+}
+#publishing-comparison li + li {
+  border-top: 1px solid var(--main-border-color, #e1dfdd);
+  padding-top: 0.75rem;
+}
+@supports (grid-template-rows: subgrid) {
+  #publishing-comparison > section {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 8;
+  }
+  #publishing-comparison ul {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 7;
+  }
+}
+</style>
+
 We were working with a customer whose users were seeing the same agent twice in Copilot. Same name, same icon, two cards, and one perfectly reasonable question: **which one are we supposed to use?** They wanted to roll out an agent, not give everyone a spot-the-difference exercise.
 
 Before blaming an overenthusiastic **Publish** button, we decided to retrace the journey with a small weather agent built in Microsoft Copilot Studio (MCS), powered by the [**Microsoft Copilot harness**](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview#microsoft-copilot-harness). Through the **Teams + Microsoft 365** channel, into the Microsoft 365 admin center, with a ZIP file along the way: *suivez le guide*.
@@ -27,7 +56,10 @@ Let's investigate together to understand what's really happening behind the scen
 
 The Microsoft Copilot harness supports [sharing with individual users, security groups, or the organization](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-share-agent). A sharing link lets people who already have access open and add the published agent; **sending the link doesn't grant access**. The maker manages who can use it in Studio, subject to tenant policy.
 
-**Org-wide use access is not org-wide discovery.** Enabling **Org-wide sharing for use access** lets people across the organization use the agent, but doesn't list it under **Shared with you**. To make it discoverable there, open the agent in Copilot Studio and select [**Share**](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-share-agent#share-an-agent-for-viewing-and-testing) in the main toolbar, next to **Publish**. Add the intended people or security groups, then confirm **Share**. Those explicitly shared users can then find the agent under **Shared with you**. This action doesn't publish it under **Built by your org**; that requires the org publishing workflow.
+> **Org-wide use access is not org-wide discovery.** Enabling **Org-wide sharing for use access** lets people across the organization use the agent, but doesn't list it under **Shared with you**.
+{: .prompt-warning }
+
+To make it discoverable there, open the agent in Copilot Studio and select [**Share**](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-share-agent#share-an-agent-for-viewing-and-testing) in the main toolbar, next to **Publish**. Add the intended people or security groups, then confirm **Share**. Those explicitly shared users can then find the agent under **Shared with you**. This action doesn't publish it under **Built by your org**; that requires the org publishing workflow.
 
 ![Shared with you heading above the EricWeatherAgent card in Copilot](/assets/posts/the-case-of-the-duplicate-agents/copilot-shared-with-you-card.png){: .normal w="335" style="height: auto;" }
 _The maker-shared listing in Copilot. Cropped to show only the heading and the agent card._
@@ -54,17 +86,35 @@ _The org-published listing in Copilot. Composite of two screenshot crops._
 
 ### Maker sharing vs. org publishing
 
-| What to look for | Maker sharing | Org publishing |
-| --- | --- | --- |
-| **How users find it** | Via a direct link if they have access, or under **Shared with you** when the maker explicitly shares with them or their security group using the agent's **Share** button. The org-wide use-access toggle alone doesn't list it. | In **Built by your org** in Copilot or **Built for your org** in Teams, if included in the rollout. |
-| **Who controls availability** | The maker grants access in Studio, subject to tenant policy. | An admin approves the listing and uses [**Available to**](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#agent-availability-and-installation) to choose who can discover and install it. |
-| **Can it be preinstalled for users?** | **No.** Sharing gives users access but doesn't install the agent for them. | **Yes.** An admin can use [**Installed for**](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#agent-availability-and-installation) to preinstall the agent for everyone or for selected users or groups. Teams deployment also depends on the tenant's unified-management configuration, as described above. |
-| **Can it be pinned for users?** | **No.** Maker sharing doesn't pin the agent on anyone's behalf. | **Yes.** An admin can use [**Pin for users**](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#view-agent-details) on supported channels. Verify [Teams app setup policies](https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies#pin-apps) separately for Teams app-bar pinning. |
-| **Onboarding users on Teams mobile** | **Not through the sharing link.** The link can't be used to install the agent in the Teams mobile client. | **Admin-managed distribution.** Make the agent available through the org store or [preinstall it for the intended audience](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#agent-availability-and-installation), subject to client support. Users don't have to open the maker's sharing link. |
-| **Publisher record in MAC** | **Shared by creator**. | **Published by your org**. |
-| **What we saw in MAC** | **Assign new owner**, but no **Install** button. | **Available to** controls who can install it; **Install** is a separate admin action. |
+<div id="publishing-comparison" class="gap-3 mb-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));">
+  <section class="border rounded-3" style="min-width: 0; padding: 1rem;">
+    <h4 class="mt-0" data-toc-skip>Maker sharing</h4>
+    <ul class="list-unstyled mb-0">
+      <li class="mb-3"><strong>Discovery:</strong> Via a direct link if users have access, or under <strong>Shared with you</strong> when the maker explicitly shares with them or their security group using the agent's <strong>Share</strong> button. The org-wide use-access toggle alone doesn't list it.</li>
+      <li class="mb-3"><strong>Availability:</strong> The maker grants access in Studio, subject to tenant policy.</li>
+      <li class="mb-3"><strong>Preinstallation:</strong> <strong>No.</strong> Sharing gives users access but doesn't install the agent for them.</li>
+      <li class="mb-3"><strong>Pinning:</strong> <strong>No.</strong> Maker sharing doesn't pin the agent on anyone's behalf.</li>
+      <li class="mb-3"><strong>Teams mobile onboarding:</strong> <strong>Not through the sharing link.</strong> The link can't be used to install the agent in the Teams mobile client.</li>
+      <li class="mb-3"><strong>Publisher record in MAC:</strong> <strong>Shared by creator.</strong></li>
+      <li><strong>Admin controls:</strong> <strong>Assign new owner</strong>, but no <strong>Install</strong> button.</li>
+    </ul>
+  </section>
+  <section class="border rounded-3" style="min-width: 0; padding: 1rem;">
+    <h4 class="mt-0" data-toc-skip>Org publishing</h4>
+    <ul class="list-unstyled mb-0">
+      <li class="mb-3"><strong>Discovery:</strong> In <strong>Built by your org</strong> in Copilot or <strong>Built for your org</strong> in Teams, if included in the rollout.</li>
+      <li class="mb-3"><strong>Availability:</strong> An admin approves the listing and uses <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#agent-availability-and-installation"><strong>Available to</strong></a> to choose who can discover and install it.</li>
+      <li class="mb-3"><strong>Preinstallation:</strong> <strong>Yes.</strong> An admin can use <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#agent-availability-and-installation"><strong>Installed for</strong></a> for everyone or for selected users or groups. Teams deployment also depends on the tenant's unified-management configuration, as described above.</li>
+      <li class="mb-3"><strong>Pinning:</strong> <strong>Yes.</strong> An admin can use <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#view-agent-details"><strong>Pin for users</strong></a> on supported channels. Verify <a href="https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies#pin-apps">Teams app setup policies</a> separately for Teams app-bar pinning.</li>
+      <li class="mb-3"><strong>Teams mobile onboarding:</strong> <strong>Admin-managed distribution.</strong> Make the agent available through the org store or <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details#agent-availability-and-installation">preinstall it for the intended audience</a>, subject to client support. Users don't have to open the maker's sharing link.</li>
+      <li class="mb-3"><strong>Publisher record in MAC:</strong> <strong>Published by your org.</strong></li>
+      <li><strong>Admin controls:</strong> <strong>Available to</strong> controls who can install it; <strong>Install</strong> is a separate admin action.</li>
+    </ul>
+  </section>
+</div>
 
-The mobile comparison concerns **installation through a sharing link in Teams mobile**, not whether an already installed agent can be used on a supported mobile client. Validate other mobile hosts separately.
+> **Teams mobile: don't rely on the sharing link for installation.** Use org-store distribution or admin-managed preinstallation where supported. This restriction concerns **installation through a sharing link in Teams mobile**, not whether an already installed agent can be used on a supported mobile client. Validate other mobile hosts separately.
+{: .prompt-warning }
 
 ### Agent versions: what actually changes?
 
@@ -116,7 +166,7 @@ At first glance, the admin has the same problem as the user: the matching names 
 The distinction from the integrated workflow is important. **In the Microsoft Copilot harness experience described here, publishing through Studio's integrated org-catalog workflow unified the shared and org-published agent into one registry entry. Uploading the ZIP separately left two entries to manage.**
 
 > **Scope of this observation:** The single-entry result describes the Microsoft Copilot harness experience covered here. [Microsoft Learn's broader registry guidance](https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview#agent-types) also describes multiple publisher records as expected, including after approval. Don't assume every agent type or tenant lifecycle will produce the same registry count.
-{: .prompt-info }
+{: .prompt-warning }
 
 ### Telling the two records apart
 
@@ -163,7 +213,8 @@ For related Microsoft Copilot harness governance beyond store distribution, see 
 
 If you use the separate ZIP route, the two admin records don't have to become two choices for users. Don't also explicitly share the maker-shared agent with the enterprise audience through named people or groups in Studio. Keep their discovery and installation on the org-published listing; the extra record is then an administrative concern, not a user-facing dilemma.
 
-**Keep the necessary use access in Studio.** In this scenario, that means keeping **Org-wide sharing for use access** enabled, which doesn't by itself populate **Shared with you**. Avoiding explicit maker sharing isn't the same as removing the permissions users need to talk to the agent.
+> **Keep the necessary use access in Studio.** In this scenario, that means keeping **Org-wide sharing for use access** enabled, which doesn't by itself populate **Shared with you**. Avoiding explicit maker sharing isn't the same as removing the permissions users need to talk to the agent.
+{: .prompt-warning }
 
 ### Keep the admin complexity visible with tags
 
@@ -173,6 +224,9 @@ The tags appear on the agent's page and in the registry's **Tags** column, where
 
 ### Already seeing double?
 
-First agree whether this is a maker-distributed team agent or an admin-distributed enterprise agent. For the ZIP-based enterprise rollout, check for overlapping explicit sharing, confirm that users retain use access before withdrawing the parallel maker-sharing distribution, and label the records for admins. Don't delete a registry record just because its name matches another.
+First agree whether this is a maker-distributed team agent or an admin-distributed enterprise agent. For the ZIP-based enterprise rollout, check for overlapping explicit sharing, confirm that users retain use access before withdrawing the parallel maker-sharing distribution, and label the records for admins.
+
+> **Don't delete a registry record just because its name matches another.** Check its publisher type and distribution role first.
+{: .prompt-warning }
 
 Then test with a non-maker account: find the intended listing, add it, and send a real prompt. **Choose the experience first. Let the publishing workflow and distribution owner follow that choice.** The forecast should be easier to read than the publishing strategy.
