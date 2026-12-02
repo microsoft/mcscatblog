@@ -8,8 +8,8 @@ description: "A guided tour of the refreshed Copilot & Agents Bootcamp: the Chat
 author: chrisgarty
 agent_edition: both
 image:
-  path: /assets/posts/copilot-agents-bootcamp/header.png
-  alt: "Copilot & Agents Bootcamp: lab screenshots showing assisted work in Copilot Chat, repeatable work in Cowork, and production-ready work in a Copilot Studio agent"
+  path: /assets/posts/copilot-agents-bootcamp/CAT-teaching-Copilot-and-Agents-Bootcamp.png
+  alt: "A cartoon cat teaches the Copilot & Agents Bootcamp, showing the progression from assisted work in Copilot Chat to repeatable work in Copilot Cowork and production-ready work in Copilot Studio"
 ---
 
 People often ask us some version of the same question: "Our people are working in Copilot Chat, Cowork, and agents. A few people are sharing prompts and skills, and a few makers are building agents. How do we help more people in the organization understand the breadth of capabilities in the Copilot ecosystem and make it something the whole organization can rely on?"
