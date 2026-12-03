@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Search and Request ServiceNow Catalog Items Inside Microsoft 365 Copilot with Copilot UX Components"
-date: 2026-11-26
+date: 2026-12-03
 categories: [copilot-studio, channels]
 agent_edition: declarative-agent
 tags: [servicenow, microsoft-365-copilot, declarative-agents, copilot-ux-components, agent-builder, entra-id, connectors, authentication]
