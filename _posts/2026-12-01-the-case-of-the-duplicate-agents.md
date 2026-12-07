@@ -226,7 +226,9 @@ The tags appear on the agent's page and in the registry's **Tags** column, where
 
 First agree whether this is a maker-distributed team agent or an admin-distributed enterprise agent. For the ZIP-based enterprise rollout, check for overlapping explicit sharing, confirm that users retain use access before withdrawing the parallel maker-sharing distribution, and label the records for admins.
 
-> **Don't delete a registry record just because its name matches another.** Check its publisher type and distribution role first.
+> **Don't block the shared agent to remove a duplicate listing.** In this scenario, selecting [**Block**](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents) on the **Shared by creator** record blocks the underlying Copilot Studio agent, not just its shared publication. Both publication paths use that same agent, so **users also lose access through the Published by your org listing**. Resolve overlapping discovery by adjusting explicit sharing and org distribution, rather than blocking the agent.
 {: .prompt-warning }
+
+In a follow-up article, we'll walk through the transition from maker sharing to org publishing, with a focus on moving distribution to the admin-managed listing while preserving user access.
 
 Then test with a non-maker account: find the intended listing, add it, and send a real prompt. **Choose the experience first. Let the publishing workflow and distribution owner follow that choice.** The forecast should be easier to read than the publishing strategy.
