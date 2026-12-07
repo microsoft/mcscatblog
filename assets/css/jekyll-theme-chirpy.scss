@@ -900,6 +900,13 @@ html[data-bs-theme="dark"] {
   border-color: rgba(127, 57, 251, 0.35);
 }
 
+/* Customer Conversation harness: coral, distinct from amber, purple and teal */
+.agent-edition--customer-conversation {
+  color: #b23c17;
+  background-color: rgba(244, 114, 72, 0.12);
+  border-color: rgba(244, 114, 72, 0.40);
+}
+
 /* Both: bright teal, distinct from standard amber and github-copilot purple */
 .agent-edition--both {
   color: #0e8a86;
@@ -928,6 +935,12 @@ html[data-bs-theme="dark"] {
     border-color: rgba(127, 57, 251, 0.45);
   }
 
+  .agent-edition--customer-conversation {
+    color: #fda48a;
+    background-color: rgba(244, 114, 72, 0.18);
+    border-color: rgba(244, 114, 72, 0.45);
+  }
+
   .agent-edition--both {
     color: #5eead4;
     background-color: rgba(20, 184, 166, 0.18);
@@ -954,6 +967,12 @@ html[data-bs-theme="dark"] {
       color: #c4a4ff;
       background-color: rgba(127, 57, 251, 0.18);
       border-color: rgba(127, 57, 251, 0.45);
+    }
+
+    .agent-edition--customer-conversation {
+      color: #fda48a;
+      background-color: rgba(244, 114, 72, 0.18);
+      border-color: rgba(244, 114, 72, 0.45);
     }
 
     .agent-edition--both {
