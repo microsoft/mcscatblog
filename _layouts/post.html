@@ -35,6 +35,8 @@ script_includes:
             <i class="fa-solid fa-headset fa-fw"></i>Customer Conversation harness
           {% elsif _edition == 'both' %}
             <i class="fa-solid fa-layer-group fa-fw"></i>Both harnesses
+          {% elsif _edition == 'declarative-agent' %}
+            <i class="fa-solid fa-robot fa-fw"></i>Declarative Agents
           {% else %}
             <i class="fa-solid fa-tag fa-fw"></i>{{ page.agent_edition }}
           {% endif %}
