@@ -79,7 +79,7 @@ The wizard gives you a working start. Engineering libraries add nested folders, 
 
 Then add a [query vectorizer](https://learn.microsoft.com/azure/search/vector-search-how-to-configure-vectorizer) to the index's vector profile, using the same embedding deployment as ingestion. It's easy to miss: ingestion works without it, and the agent only fails once someone asks a question.
 
-> Use the same embedding model for ingestion and queries. `text-embedding-3-small`, which we used, is scheduled to retire on February 8, 2028, and changing models means reindexing.
+> Use the same embedding model for ingestion and queries. `text-embedding-3-small`, which we used, is scheduled to retire on February 9, 2028 in commercial Azure, where the pilot's Azure OpenAI resource runs. If your Azure resources are in Azure Government, the date is April 15, 2027. Check the [commercial](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) and [Azure Government](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule-gov) retirement schedules, since dates can change. Changing models means reindexing.
 {: .prompt-info }
 
 ## Test the index before you build the agent
