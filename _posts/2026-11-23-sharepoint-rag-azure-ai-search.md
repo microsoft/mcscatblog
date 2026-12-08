@@ -6,6 +6,7 @@ categories: [copilot-studio, knowledge]
 tags: [azure-ai-search, sharepoint, knowledge-sources, citations, evals, retrieval-patterns, logic-apps]
 description: "A repeatable path from a large SharePoint engineering estate to cited answers in Copilot Studio: start with one library, make ingestion auditable with Azure AI Search, and test answers and abstentions before you expand."
 author: [mmonisha, billingsam3]
+agent_edition: standard
 image:
   path: /assets/posts/sharepoint-rag-azure-ai-search/header.png
   alt: "From Question to Cited Answer: SharePoint flows through a Logic App and Azure OpenAI into Azure AI Search, which a Copilot Studio agent queries to give a cited answer"
