@@ -73,7 +73,7 @@ When the agent says it can't find something, the cause is usually at step 1, 2 o
 
 The wizard gives you a working start. Engineering libraries add nested folders, reused file names, revisions and scanned documents, so we changed four things. The sample's `patch_workflow.py` applies all of them, and the [sample README](https://github.com/microsoft/CopilotStudioSamples/tree/main/authoring/solutions/sharepoint-aisearch-rag) has the step-by-step setup.
 
-- **Include nested folders.** The generated **Get files** step lists only the top level of the library.
+- **Include nested folders.** Depending on the template version, the generated **Get files** step may list only the top level of the library, so the patch includes nested items explicitly.
 - **Build each chunk key from the file's full path.** Libraries reuse names like `Pump-Spec.docx` in every discipline. A key built from the file name lets one file overwrite the other.
 - **Skip files with no extracted text.** A scanned PDF becomes an empty chunk that can match unrelated questions. Logging it instead shows you where you need OCR.
 - **Add a `source_url` field.** Engineers need to open the actual spec, not trust a summary.
