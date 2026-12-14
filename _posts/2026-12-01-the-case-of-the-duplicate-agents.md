@@ -113,7 +113,7 @@ _The org-published listing in Copilot. Composite of two screenshot crops._
   </section>
 </div>
 
-> **Teams mobile: don't rely on the sharing link for installation.** Use org-store distribution or admin-managed preinstallation where supported. This restriction concerns **installation through a sharing link in Teams mobile**, not whether an already installed agent can be used on a supported mobile client. Validate other mobile hosts separately.
+> **Teams mobile: don't rely on the sharing link for installation.** Use org-store distribution or admin-managed preinstallation where supported. This restriction concerns [**installation through a sharing link in Teams mobile**](https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams), not whether an already installed agent can be used on a supported mobile client. Validate other mobile hosts separately.
 {: .prompt-warning }
 
 ### Agent versions: what actually changes?
