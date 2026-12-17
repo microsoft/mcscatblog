@@ -115,7 +115,7 @@ agent_edition: standard   # one of: standard | github-copilot | customer-convers
 
 - `standard` — applies to Standard-harness agents (includes generative orchestration)
 - `github-copilot` — applies to Microsoft Copilot harness agents; renders a "Microsoft Copilot harness" pill
-- `customer-conversation` — applies to Customer Conversation harness agents (Customer Assist Agents); renders a "Customer Conversation harness" pill
+- `customer-conversation`: applies to Customer Conversation harness agents (Customer Assist Agents); renders a "Customer Conversation harness" pill
 - `both` — applies to both; renders a neutral "Both harnesses" pill
 - `declarative-agent` — applies to Microsoft 365 Copilot declarative agents rather than a Copilot Studio harness; renders a "Declarative agent (Microsoft 365 Copilot)" pill
 - `classic` / `modern` — **deprecated aliases** for `standard` / `github-copilot`, still
