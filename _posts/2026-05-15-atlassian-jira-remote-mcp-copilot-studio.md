@@ -18,9 +18,12 @@ Short version: turn on the right things on the Atlassian side, pick **Dynamic di
 
 If you want the why, and a clean walkthrough that actually works in May 2026, keep reading.
 
+> **Update (December 2026):** Atlassian has moved the Remote MCP server (now the Atlassian Rovo MCP Server) to v2. The old `/v1/sse` endpoint is no longer supported, and Atlassian says remaining v1 use switches to v2 tools on 1 March 2027. Use `https://mcp.atlassian.com/v2/mcp` as the server URL. See [How to upgrade from Atlassian MCP v1 to v2](https://support.atlassian.com/atlassian-ai-gateway/docs/how-to-upgrade-from-atlassian-mcp-v1-to-atlassian-mcp-v2/).
+{: .prompt-info }
+
 ## What's the Atlassian Remote MCP server?
 
-Atlassian ships a hosted MCP server at `https://mcp.atlassian.com/v1/sse` that exposes Jira and Confluence tools — JQL search, issue creation, page lookups, the usual suspects. It's a "Remote MCP" server, meaning you don't install anything; the server runs in Atlassian's cloud and you just point your client at the URL.
+Atlassian ships a hosted MCP server at `https://mcp.atlassian.com/v2/mcp` that exposes Jira and Confluence tools — JQL search, issue creation, page lookups, the usual suspects. It's a "Remote MCP" server, meaning you don't install anything; the server runs in Atlassian's cloud and you just point your client at the URL.
 
 For Copilot Studio that's perfect: no Azure, no container, no custom connector. Just an MCP tool with an HTTPS endpoint.
 
@@ -81,7 +84,7 @@ From the agent's **Tools** tab, choose **Add a tool → Model Context Protocol �
 
 - **Server name:** `Atlassian` (or whatever you want — this is just a label)
 - **Server description:** something like "Jira and Confluence via Atlassian's Remote MCP server"
-- **Server URL:** `https://mcp.atlassian.com/v1/sse`
+- **Server URL:** `https://mcp.atlassian.com/v2/mcp`
 - **Authentication:** **Dynamic discovery**
 
 Click **Create**. Copilot Studio will spin for a few seconds while it discovers and registers, then drop you into the tool's detail view with the full list of Atlassian-provided tools (`getAccessibleAtlassianResources`, `searchJiraIssuesUsingJql`, `createJiraIssue`, the Confluence equivalents, etc.).
@@ -158,7 +161,7 @@ Just to close the loop: Manual OAuth in the MCP wizard is the right pick when yo
 
 - Atlassian side: Cloud site, Rovo on, Remote MCP server on, external apps allowed, user has product access.
 - Copilot Studio side: MCP wizard → **Dynamic discovery** (not OAuth 2.0).
-- Server URL: `https://mcp.atlassian.com/v1/sse`.
+- Server URL: `https://mcp.atlassian.com/v2/mcp`.
 - Consent once from the test pane, verify with a JQL search, publish.
 
 Five minutes, one radio button, and a few admin toggles — and you're done.
