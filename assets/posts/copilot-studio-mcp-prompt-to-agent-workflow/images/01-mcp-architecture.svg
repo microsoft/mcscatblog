@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="907" viewBox="0 0 1400 907" role="img" aria-labelledby="t d">
+<title id="t">Inside the Copilot Studio MCP server</title>
+<desc id="d">You give a prompt to GitHub Copilot CLI or VS Code agent mode. Copilot interprets the request, reads guidance and schemas, authors complete definitions locally, and requests supported operations. The client launches the Microsoft Copilot Studio MCP npm package with npx over stdio. The server exposes tools, guidance, and schemas and validates and saves supplied definitions. After sign-in, it connects to the Copilot Studio service in the selected environment, which provides manage_agents, manage_workflows, discover_resources, and get_consumption. You keep control of target selection, browser consent, and separate approvals for save, publish, enable, and run.</desc>
+<style>svg{color-scheme:light dark;--c0b7a75:#0B7A75;--c0f6cbd:#0F6CBD;--c14233c:#14233C;--c1f2937:#1F2937;--c4b5563:#4B5563;--c5b3fa8:#5B3FA8;--c9a4f00:#9A4F00;--cc9d2de:#C9D2DE;--ce6f5f3:#E6F5F3;--ceaf3fc:#EAF3FC;--cf1edfb:#F1EDFB;--cf7f9fc:#F7F9FC;--cffffff:#FFFFFF;}@media (prefers-color-scheme: dark){svg{--c0b7a75:#3FD0C0;--c0f6cbd:#58A6FF;--c14233c:#E6EDF3;--c1f2937:#D1D9E0;--c4b5563:#9AA6B2;--c5b3fa8:#B69CFF;--c9a4f00:#F2B45A;--cc9d2de:#3D444D;--ce6f5f3:#0B2F2C;--ceaf3fc:#0F2A47;--cf1edfb:#251C42;--cf7f9fc:#0D1117;--cffffff:#161B22;}}</style><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c4b5563)" /></marker></defs>
+<rect width="1400" height="907" style="fill:var(--cf7f9fc)" />
+<text x="32" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Inside the Copilot Studio MCP server</text>
+<text x="32" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Copilot authors the definition; MCP exposes the service contract; you control target and approvals.</text>
+<rect x="32" y="130" width="277" height="536" rx="16" stroke-width="2.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="52" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">You</text>
+<circle cx="58" cy="211.12" r="5" style="fill:var(--c0f6cbd)" />
+<text x="74" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Describe the outcome</text>
+<text x="74" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">in a prompt</text>
+<circle cx="58" cy="275.12" r="5" style="fill:var(--c0f6cbd)" />
+<text x="74" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Choose a</text>
+<text x="74" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">nonproduction</text>
+<text x="74" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">environment</text>
+<circle cx="58" cy="366.12" r="5" style="fill:var(--c0f6cbd)" />
+<text x="74" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Approve consequential</text>
+<text x="74" y="399" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">steps</text>
+<rect x="385" y="130" width="277" height="536" rx="16" stroke-width="2.5" style="fill:var(--ce6f5f3);stroke:var(--c0b7a75)" />
+<text x="405" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c0b7a75)">GitHub Copilot CLI</text>
+<text x="405" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c0b7a75)">or VS Code agent</text>
+<text x="405" y="239" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c0b7a75)">mode</text>
+<circle cx="411" cy="275.12" r="5" style="fill:var(--c0b7a75)" />
+<text x="427" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Interprets the request</text>
+<circle cx="411" cy="312.12" r="5" style="fill:var(--c0b7a75)" />
+<text x="427" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Reads guidance and</text>
+<text x="427" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">schemas</text>
+<circle cx="411" cy="376.12" r="5" style="fill:var(--c0b7a75)" />
+<text x="427" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Authors complete</text>
+<text x="427" y="409" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">definitions locally</text>
+<circle cx="411" cy="440.12" r="5" style="fill:var(--c0b7a75)" />
+<text x="427" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Requests supported</text>
+<text x="427" y="473" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">operations</text>
+<rect x="738" y="130" width="277" height="536" rx="16" stroke-width="2.5" style="fill:var(--cf1edfb);stroke:var(--c5b3fa8)" />
+<text x="758" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c5b3fa8)">Copilot Studio MCP</text>
+<text x="758" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c5b3fa8)">server</text>
+<circle cx="764" cy="243.12" r="5" style="fill:var(--c5b3fa8)" />
+<text x="780" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">@microsoft/copilot-</text>
+<text x="780" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">studio-mcp</text>
+<circle cx="764" cy="307.12" r="5" style="fill:var(--c5b3fa8)" />
+<text x="780" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Launched by the client</text>
+<text x="780" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">with npx</text>
+<circle cx="764" cy="371.12" r="5" style="fill:var(--c5b3fa8)" />
+<text x="780" y="377" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Exposes tools,</text>
+<text x="780" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">guidance, and</text>
+<text x="780" y="431" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">schemas</text>
+<circle cx="764" cy="462.12" r="5" style="fill:var(--c5b3fa8)" />
+<text x="780" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Validates and saves</text>
+<text x="780" y="495" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">supplied definitions</text>
+<rect x="1091" y="130" width="277" height="536" rx="16" stroke-width="2.5" style="fill:var(--cffffff);stroke:var(--c14233c)" />
+<text x="1111" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Copilot Studio</text>
+<text x="1111" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">service</text>
+<text x="1111" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">in your selected</text>
+<text x="1111" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">environment</text>
+<rect x="1111" y="276" width="237" height="71" rx="10" stroke-width="1.5" style="fill:var(--cf7f9fc);stroke:var(--cc9d2de)" />
+<text x="1125" y="304" font-family="Consolas, monospace" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">manage_agents</text>
+<text x="1125" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Agent drafts and lifecycle</text>
+<rect x="1111" y="357" width="237" height="94" rx="10" stroke-width="1.5" style="fill:var(--cf7f9fc);stroke:var(--cc9d2de)" />
+<text x="1125" y="385" font-family="Consolas, monospace" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">manage_workflows</text>
+<text x="1125" y="411" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Workflow drafts, tests,</text>
+<text x="1125" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">runs</text>
+<rect x="1111" y="461" width="237" height="94" rx="10" stroke-width="1.5" style="fill:var(--cf7f9fc);stroke:var(--cc9d2de)" />
+<text x="1125" y="489" font-family="Consolas, monospace" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">discover_resources</text>
+<text x="1125" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Contracts and</text>
+<text x="1125" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">connections</text>
+<rect x="1111" y="565" width="237" height="71" rx="10" stroke-width="1.5" style="fill:var(--cf7f9fc);stroke:var(--cc9d2de)" />
+<text x="1125" y="593" font-family="Consolas, monospace" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">get_consumption</text>
+<text x="1125" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Credit use and capacity</text>
+<line x1="313" y1="398" x2="380" y2="398" stroke-width="3" marker-end="url(#arr)" style="stroke:var(--c4b5563)" />
+<text x="347.0" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--c4b5563)">prompt</text>
+<line x1="666" y1="398" x2="733" y2="398" stroke-width="3" marker-end="url(#arr)" style="stroke:var(--c4b5563)" />
+<text x="700.0" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--c4b5563)">stdio</text>
+<line x1="1019" y1="398" x2="1086" y2="398" stroke-width="3" marker-end="url(#arr)" style="stroke:var(--c4b5563)" />
+<text x="1053.0" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--c4b5563)">sign-in</text>
+<rect x="32" y="694" width="1336" height="181" rx="16" stroke-width="2.5" style="fill:var(--cffffff);stroke:var(--c9a4f00)" />
+<text x="58" y="739" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c9a4f00)">Boundaries that stay with you</text>
+<circle cx="64" cy="773.12" r="5" style="fill:var(--c9a4f00)" />
+<text x="80" y="779" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Installing the server or enabling tools does not grant environment access or approve actions.</text>
+<circle cx="64" cy="808.12" r="5" style="fill:var(--c9a4f00)" />
+<text x="80" y="814" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Sign-in and connector consent happen in the browser; never paste secrets, tokens, or codes into chat.</text>
+<circle cx="64" cy="843.12" r="5" style="fill:var(--c9a4f00)" />
+<text x="80" y="849" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Saving a draft, publishing, enabling, and running are separate outcomes, each needing its own evidence.</text>
+</svg>

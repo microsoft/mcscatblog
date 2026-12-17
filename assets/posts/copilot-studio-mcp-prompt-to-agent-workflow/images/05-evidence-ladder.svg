@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="630" viewBox="0 0 1400 630" role="img" aria-labelledby="t d">
+<title id="t">Four outcomes, four kinds of evidence</title>
+<desc id="d">A rising ladder of four stages. 1 Proposal: did Copilot produce a reviewable definition? Evidence: definition and plan shown for review. 2 Saved draft: did the service accept and persist it? Evidence: save result plus readback. 3 Released: is the intended version published or enabled? Evidence: release result plus actual state. 4 Correct run: did it behave as expected? Evidence: reached steps and actual outputs per case. None implies the next.</desc>
+<style>svg{color-scheme:light dark;--c0b7a75:#0B7A75;--c0f6cbd:#0F6CBD;--c14233c:#14233C;--c1f2937:#1F2937;--c4b5563:#4B5563;--c5b3fa8:#5B3FA8;--c9a4f00:#9A4F00;--ce6f5f3:#E6F5F3;--ceaf3fc:#EAF3FC;--cf1edfb:#F1EDFB;--cf7f9fc:#F7F9FC;--cfff3e0:#FFF3E0;--cffffff:#FFFFFF;}@media (prefers-color-scheme: dark){svg{--c0b7a75:#3FD0C0;--c0f6cbd:#58A6FF;--c14233c:#E6EDF3;--c1f2937:#D1D9E0;--c4b5563:#9AA6B2;--c5b3fa8:#B69CFF;--c9a4f00:#F2B45A;--ce6f5f3:#0B2F2C;--ceaf3fc:#0F2A47;--cf1edfb:#251C42;--cf7f9fc:#0D1117;--cfff3e0:#33240C;--cffffff:#161B22;}}</style><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c4b5563)" /></marker></defs>
+<rect width="1400" height="630" style="fill:var(--cf7f9fc)" />
+<text x="32" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Four outcomes, four kinds of evidence</text>
+<text x="32" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Each stage answers a different question. None of them implies the next.</text>
+<rect x="32" y="272" width="313" height="238" rx="16" stroke-width="2.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="54" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">1. Proposal</text>
+<text x="54" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Did Copilot produce a</text>
+<text x="54" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">reviewable definition?</text>
+<text x="54" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Evidence: Definition and</text>
+<text x="54" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">plan shown for review</text>
+<line x1="348" y1="322" x2="370" y2="278" stroke-width="3" marker-end="url(#arr)" style="stroke:var(--c4b5563)" />
+<rect x="373" y="228" width="313" height="282" rx="16" stroke-width="2.5" style="fill:var(--cfff3e0);stroke:var(--c9a4f00)" />
+<text x="395" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" style="fill:var(--c9a4f00)">2. Saved draft</text>
+<text x="395" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Did the service accept</text>
+<text x="395" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">and persist it?</text>
+<text x="395" y="389" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Evidence: Save result plus</text>
+<text x="395" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">readback of artifact and</text>
+<text x="395" y="443" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">revision</text>
+<line x1="689" y1="278" x2="711" y2="234" stroke-width="3" marker-end="url(#arr)" style="stroke:var(--c4b5563)" />
+<rect x="714" y="184" width="313" height="326" rx="16" stroke-width="2.5" style="fill:var(--cf1edfb);stroke:var(--c5b3fa8)" />
+<text x="736" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" style="fill:var(--c5b3fa8)">3. Released</text>
+<text x="736" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Is the intended version</text>
+<text x="736" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">published or enabled?</text>
+<text x="736" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Evidence: Release result plus</text>
+<text x="736" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">actual state readback</text>
+<line x1="1030" y1="234" x2="1052" y2="190" stroke-width="3" marker-end="url(#arr)" style="stroke:var(--c4b5563)" />
+<rect x="1055" y="140" width="313" height="370" rx="16" stroke-width="2.5" style="fill:var(--ce6f5f3);stroke:var(--c0b7a75)" />
+<text x="1077" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" style="fill:var(--c0b7a75)">4. Correct run</text>
+<text x="1077" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Did it behave as</text>
+<text x="1077" y="259" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">expected?</text>
+<text x="1077" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Evidence: Reached steps and</text>
+<text x="1077" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">actual outputs for each case</text>
+<rect x="32" y="534" width="1336" height="64" rx="14" stroke-width="2" style="fill:var(--cffffff);stroke:var(--c14233c)" />
+<text x="56" y="573" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">A convincing proposal, a save receipt, a published state, and a correct run are separate claims.</text>
+</svg>

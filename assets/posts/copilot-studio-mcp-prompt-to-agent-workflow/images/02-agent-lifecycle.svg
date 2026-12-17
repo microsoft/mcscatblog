@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="934" viewBox="0 0 1400 934" role="img" aria-labelledby="t d">
+<title id="t">Agent lifecycle with Copilot Studio MCP</title>
+<desc id="d">Seven-step agent lifecycle. 1 Discover: confirm identity, target, agent actions, guidance, schema, and model options; no agent is created. 2 Propose: Copilot authors instructions and configuration; a proposal is not persisted. 3 Validate: supported no-save validation; valid structure is not proof of correct answers. 4 Save draft: after approval, create exactly one cloud draft and read back its state; this is a cloud write. 5 Exercise behavior: approved preview or evaluation; real execution can consume credits. 6 Release: separately approve publication, channels, and sharing. 7 Maintain: inspect evidence, revise, and repeat gates; a later draft change is not automatically live.</desc>
+<style>svg{color-scheme:light dark;--c0f6cbd:#0F6CBD;--c14233c:#14233C;--c1f2937:#1F2937;--c4b5563:#4B5563;--c9a4f00:#9A4F00;--cb42318:#B42318;--cc9d2de:#C9D2DE;--ceaf3fc:#EAF3FC;--cf7f9fc:#F7F9FC;--cfdecea:#FDECEA;--cfff3e0:#FFF3E0;--cffffff:#FFFFFF;}@media (prefers-color-scheme: dark){svg{--c0f6cbd:#58A6FF;--c14233c:#E6EDF3;--c1f2937:#D1D9E0;--c4b5563:#9AA6B2;--c9a4f00:#F2B45A;--cb42318:#FF8A80;--cc9d2de:#3D444D;--ceaf3fc:#0F2A47;--cf7f9fc:#0D1117;--cfdecea:#3B1717;--cfff3e0:#33240C;--cffffff:#161B22;}}</style><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c4b5563)" /></marker></defs>
+<rect width="1400" height="934" style="fill:var(--cf7f9fc)" />
+<text x="32" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Agent lifecycle with Copilot Studio MCP</text>
+<text x="32" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" style="fill:var(--c4b5563)">Each step produces different evidence. Stop at any gate the connection does not support.</text>
+<rect x="32" y="128" width="28" height="28" rx="7" stroke-width="2.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="72" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--c1f2937)">No cloud change</text>
+<rect x="284.0" y="128" width="28" height="28" rx="7" stroke-width="2.5" style="fill:var(--cfff3e0);stroke:var(--c9a4f00)" />
+<text x="324.0" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--c1f2937)">Cloud write: approve</text>
+<rect x="574.0" y="128" width="28" height="28" rx="7" stroke-width="2.5" style="fill:var(--cfdecea);stroke:var(--cb42318)" />
+<text x="614.0" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" style="fill:var(--c1f2937)">Execution or release: approve separately</text>
+<line x1="62" y1="225.0" x2="62" y2="855.0" stroke-width="5" style="stroke:var(--cc9d2de)" />
+<rect x="90" y="180" width="1278" height="90" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="180" width="9" height="90" rx="4" style="fill:var(--c0f6cbd)" />
+<text x="112" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Discover</text>
+<text x="378" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Confirm identity, target, agent actions, guidance,</text>
+<text x="378" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">schema, and model options.</text>
+<rect x="902" y="192" width="448" height="66" rx="10" stroke-width="1.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="918" y="230.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">No agent is created.</text>
+<rect x="90" y="282" width="1278" height="90" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="282" width="9" height="90" rx="4" style="fill:var(--c0f6cbd)" />
+<text x="112" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Propose</text>
+<text x="378" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Copilot authors instructions and configuration against</text>
+<text x="378" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">the current contract.</text>
+<rect x="902" y="294" width="448" height="66" rx="10" stroke-width="1.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="918" y="332.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">A proposal is not persisted.</text>
+<rect x="90" y="384" width="1278" height="94" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="384" width="9" height="94" rx="4" style="fill:var(--c0f6cbd)" />
+<text x="112" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Validate</text>
+<text x="378" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Use supported no-save validation and resolve</text>
+<text x="378" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">definition errors.</text>
+<rect x="902" y="396" width="448" height="70" rx="10" stroke-width="1.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="918" y="423.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">Valid structure is not proof of correct</text>
+<text x="918" y="449.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">answers.</text>
+<rect x="90" y="490" width="1278" height="94" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="490" width="9" height="94" rx="4" style="fill:var(--c9a4f00)" />
+<text x="112" y="533" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Save draft</text>
+<text x="378" y="529" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">After approval, create exactly one cloud draft.</text>
+<rect x="902" y="502" width="448" height="70" rx="10" stroke-width="1.5" style="fill:var(--cfff3e0);stroke:var(--c9a4f00)" />
+<text x="918" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c9a4f00)">Keep the returned ID private; read back the</text>
+<text x="918" y="555.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c9a4f00)">saved state.</text>
+<rect x="90" y="596" width="1278" height="94" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="596" width="9" height="94" rx="4" style="fill:var(--cb42318)" />
+<text x="112" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Exercise behavior</text>
+<text x="378" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Run an approved saved-draft preview or evaluation</text>
+<text x="378" y="662" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">and inspect answers.</text>
+<rect x="902" y="608" width="448" height="70" rx="10" stroke-width="1.5" style="fill:var(--cfdecea);stroke:var(--cb42318)" />
+<text x="918" y="635.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--cb42318)">Real execution can consume credits and</text>
+<text x="918" y="661.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--cb42318)">invoke configured tools.</text>
+<rect x="90" y="702" width="1278" height="94" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="702" width="9" height="94" rx="4" style="fill:var(--cb42318)" />
+<text x="112" y="745" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Release</text>
+<text x="378" y="741" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Separately approve publication, channels, and</text>
+<text x="378" y="768" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">sharing.</text>
+<rect x="902" y="714" width="448" height="70" rx="10" stroke-width="1.5" style="fill:var(--cfdecea);stroke:var(--cb42318)" />
+<text x="918" y="741.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--cb42318)">Publication alone does not prove audience</text>
+<text x="918" y="767.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--cb42318)">access.</text>
+<rect x="90" y="808" width="1278" height="94" rx="12" stroke-width="1.5" style="fill:var(--cffffff);stroke:var(--cc9d2de)" />
+<rect x="90" y="808" width="9" height="94" rx="4" style="fill:var(--c0f6cbd)" />
+<text x="112" y="851" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--c14233c)">Maintain</text>
+<text x="378" y="847" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" style="fill:var(--c1f2937)">Inspect evidence, revise, and repeat the review gates.</text>
+<rect x="902" y="820" width="448" height="70" rx="10" stroke-width="1.5" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="918" y="847.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">A later draft change is not automatically</text>
+<text x="918" y="873.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--c0f6cbd)">live.</text>
+<circle cx="62" cy="225.0" r="25" stroke-width="3" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="62" y="233.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--c0f6cbd)">1</text>
+<circle cx="62" cy="327.0" r="25" stroke-width="3" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="62" y="335.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--c0f6cbd)">2</text>
+<circle cx="62" cy="431.0" r="25" stroke-width="3" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="62" y="439.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--c0f6cbd)">3</text>
+<circle cx="62" cy="537.0" r="25" stroke-width="3" style="fill:var(--cfff3e0);stroke:var(--c9a4f00)" />
+<text x="62" y="545.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--c9a4f00)">4</text>
+<circle cx="62" cy="643.0" r="25" stroke-width="3" style="fill:var(--cfdecea);stroke:var(--cb42318)" />
+<text x="62" y="651.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--cb42318)">5</text>
+<circle cx="62" cy="749.0" r="25" stroke-width="3" style="fill:var(--cfdecea);stroke:var(--cb42318)" />
+<text x="62" y="757.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--cb42318)">6</text>
+<circle cx="62" cy="855.0" r="25" stroke-width="3" style="fill:var(--ceaf3fc);stroke:var(--c0f6cbd)" />
+<text x="62" y="863.0" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" style="fill:var(--c0f6cbd)">7</text>
+</svg>
