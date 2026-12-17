@@ -1,0 +1,219 @@
+{
+  "displayName": "Expense Routing Workflow",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "Button",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "amount_cents": {
+                "type": "number"
+              },
+              "threshold_cents": {
+                "type": "number"
+              },
+              "category": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount_cents",
+              "threshold_cents",
+              "category"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Initialize_Review_Queue": {
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "review_queue",
+              "type": "String",
+              "value": "general_review"
+            }
+          ]
+        },
+        "runAfter": {},
+        "metadata": {
+          "nodeId": "Initialize_Review_Queue"
+        }
+      },
+      "Validate_Amounts": {
+        "type": "If",
+        "expression": {
+          "and": [
+            {
+              "greaterOrEquals": [
+                "@triggerBody()?['amount_cents']",
+                0
+              ]
+            },
+            {
+              "greaterOrEquals": [
+                "@triggerBody()?['threshold_cents']",
+                0
+              ]
+            },
+            {
+              "equals": [
+                "@mod(triggerBody()?['amount_cents'], 1)",
+                0
+              ]
+            },
+            {
+              "equals": [
+                "@mod(triggerBody()?['threshold_cents'], 1)",
+                0
+              ]
+            }
+          ]
+        },
+        "actions": {
+          "Select_Review_Queue": {
+            "type": "Switch",
+            "expression": "@toLower(triggerBody()?['category'])",
+            "cases": {
+              "Travel": {
+                "case": "travel",
+                "actions": {
+                  "Set_Travel_Queue": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "review_queue",
+                      "value": "travel_review"
+                    },
+                    "runAfter": {},
+                    "metadata": {
+                      "nodeId": "Set_Travel_Queue"
+                    }
+                  }
+                }
+              },
+              "Software": {
+                "case": "software",
+                "actions": {
+                  "Set_IT_Queue": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "review_queue",
+                      "value": "it_review"
+                    },
+                    "runAfter": {},
+                    "metadata": {
+                      "nodeId": "Set_IT_Queue"
+                    }
+                  }
+                }
+              }
+            },
+            "default": {
+              "actions": {
+                "Set_General_Queue": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "review_queue",
+                    "value": "general_review"
+                  },
+                  "runAfter": {},
+                  "metadata": {
+                    "nodeId": "Set_General_Queue"
+                  }
+                }
+              }
+            },
+            "runAfter": {},
+            "metadata": {
+              "nodeId": "Select_Review_Queue"
+            }
+          },
+          "Check_Threshold": {
+            "type": "If",
+            "expression": {
+              "greater": [
+                "@triggerBody()?['amount_cents']",
+                "@triggerBody()?['threshold_cents']"
+              ]
+            },
+            "actions": {
+              "Compose_Review_Required": {
+                "type": "Compose",
+                "inputs": "@concat('review_required; queue: ', variables('review_queue'))",
+                "runAfter": {},
+                "metadata": {
+                  "nodeId": "Compose_Review_Required"
+                }
+              }
+            },
+            "else": {
+              "actions": {
+                "Compose_Within_Threshold": {
+                  "type": "Compose",
+                  "inputs": "within_demo_threshold; queue: none",
+                  "runAfter": {},
+                  "metadata": {
+                    "nodeId": "Compose_Within_Threshold"
+                  }
+                }
+              }
+            },
+            "runAfter": {
+              "Select_Review_Queue": [
+                "Succeeded"
+              ]
+            },
+            "metadata": {
+              "nodeId": "Check_Threshold"
+            }
+          }
+        },
+        "else": {
+          "actions": {
+            "Compose_Invalid_Input": {
+              "type": "Compose",
+              "inputs": "invalid_input; queue: none",
+              "runAfter": {},
+              "metadata": {
+                "nodeId": "Compose_Invalid_Input"
+              }
+            }
+          }
+        },
+        "runAfter": {
+          "Initialize_Review_Queue": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "nodeId": "Validate_Amounts"
+        }
+      }
+    },
+    "parameters": {
+      "$authentication": {
+        "type": "SecureObject",
+        "defaultValue": {}
+      },
+      "$connections": {
+        "type": "Object",
+        "defaultValue": {}
+      }
+    },
+    "outputs": {},
+    "metadata": {
+      "telemetryMetadata": {
+        "creationSource": "CopilotStudioMcp",
+        "modifiedSources": "CopilotStudioMcp"
+      }
+    }
+  },
+  "connections": {}
+}

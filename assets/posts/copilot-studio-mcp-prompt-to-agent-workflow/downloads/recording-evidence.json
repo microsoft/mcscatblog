@@ -1,0 +1,57 @@
+{
+  "recorded_on": "2026-12-15",
+  "artifact": "Expense Routing Workflow",
+  "scope": "Historical recording-session evidence, not a new validation or execution.",
+  "package": {
+    "name": "@microsoft/copilot-studio-mcp",
+    "resolved_version": null,
+    "version_status": "The exact resolved package version was not captured in the available recording evidence."
+  },
+  "approved_parameters_file": "expense-routing-workflow.json",
+  "final_no_save_validation": {
+    "source": "Validation result reproduced in the original approved-proposal session response.",
+    "result": {
+      "status": "succeeded",
+      "valid": true,
+      "validationScope": "definition",
+      "runtimeValidated": false,
+      "persisted": false,
+      "findings": [],
+      "connections": {}
+    },
+    "normalization": "Validator-added definition.metadata.telemetryMetadata was included in the approved parameters and resubmitted; final validation reported no further changes."
+  },
+  "draft_save": {
+    "source": "The original save-and-readback session response.",
+    "persisted": true,
+    "saveMode": "draft",
+    "independent_readback_matches_approved_definition": true,
+    "lifecycle": "Draft",
+    "enabled_state": null,
+    "enabled_state_note": "Enabled state was not returned. No enable operation was performed.",
+    "identifiers": "Environment ID, workflow ID, and revision omitted from this public evidence summary."
+  },
+  "preparation_observations": [
+    {
+      "source": "No-save validation diagnostic quoted in the original preparation session response.",
+      "action": "Terminate_Invalid_Input",
+      "code": "WORKFLOW_CONTROL_REVIEW",
+      "message": "The action is nested under a control-flow container; automatic conversion would risk changing execution order.",
+      "interpretation": "The submitted nested termination was rejected by the converter. This does not establish a universal prohibition on nested Terminate actions."
+    },
+    {
+      "source": "Demo preparation notes; no separate raw designer diagnostic was present in the available source materials.",
+      "action_type": "Compose",
+      "message": "Inputs must be string",
+      "context": "The notes report that the designer rejected object-valued Compose inputs after MCP validation had accepted them.",
+      "interpretation": "A dated preparation observation, not a version-pinned platform guarantee."
+    }
+  ],
+  "execution_status": {
+    "published": false,
+    "enable_operation_performed": false,
+    "tested": false,
+    "run": false,
+    "runtime_behavior_verified": false
+  }
+}
