@@ -37,7 +37,7 @@ Try the native option first. [SharePoint as a knowledge source](https://learn.mi
 
 | Consideration | Why it pointed to Azure AI Search |
 |---|---|
-| Licensing | Not every engineer had a Microsoft 365 Copilot license, and the agent had to serve all of them |
+| Licensing | Not every engineer had a Microsoft 365 Copilot license. SharePoint knowledge still works for them, but without a license it processes files only up to 7 MB, and the team wanted the same retrieval for every engineer |
 | Cloud | The pilot ran in Copilot Studio in GCC, where [Azure AI Search isn't available as a knowledge source](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc) but the [Azure AI Search connector](https://learn.microsoft.com/connectors/azureaisearch/) is |
 | Auditability | With tens of thousands of files, the team needed to know which files were indexed, which were skipped and why |
 
